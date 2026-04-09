@@ -1,0 +1,218 @@
+% !TeX encoding = UTF-8
+% !TeX program = xelatex
+% !TeX spellcheck = en_US
+% choose Xelatex compiler 选择Xelatex进行编译
+\documentclass{resume}
+\usepackage{zh_CN-Adobefonts_external} 
+\usepackage{linespacing_fix}
+\usepackage{cite}
+\usepackage{comment}
+
+% you should read https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes to learn basic latex
+
+% read manual https://github.com/xiangrongjingujiu/latex-languageSelection
+\usepackage[Chinese]{languageSelection}
+
+% read manual https://github.com/xiangrongjingujiu/latex-note-plus
+\usepackage[color=blue]{notePlus} 
+
+\newcommand{\mycircle}[1]{%
+  \raisebox{0.2ex}{\textcircled{\raisebox{-0.2ex}{#1}}}%
+}
+
+\begin{document}
+\pagenumbering{gobble}
+
+% 填写你的名字
+\CN{
+  \name{李福容}
+}
+\EN{
+  \name{Furong Li}
+}
+
+\CN{
+  \info{手机：(+86) 18816486109}{邮箱：m18816486109@163.com}{}{}
+  \info{性别：男}{求职意向：\textbf{电机控制/电源开发工程师}}{}{}
+}
+\EN{
+  \info{Mobile: (+86) 18816486109}{Email: m18816486109@163.com}{}{}
+  \info{Gender: Male}{Career Objective: \textbf{Motor Control / Power Supply Development Engineer}}{}{}
+}
+
+% 照片
+\yourphoto{0.12}
+
+% 教育背景
+\CN{
+  \section{教育背景}
+}
+\EN{
+  \section{EDUCATION}
+}
+
+\CN{
+  \datedsubsection{\textbf{东华理工大学}\quad | \quad \textbf{自动化专业} \quad | \quad 工学学士 \quad | \quad 2023.09 - 至今（预计2027.06毕业）}{}
+}
+\EN{
+  \datedsubsection{\textbf{East China University of Technology} \quad | \quad \textbf{Automation} \quad | \quad Bachelor of Engineering \quad | \quad 2023.09 - Present (Expected Graduation: Jun. 2027)}{}
+}
+
+\CN{
+  \begin{itemize}[parsep=0.5ex]
+    \item \textbf{主修课程}：
+    \mycircle{1} \textbf{电机电源类}：电机与拖动、电力电子技术、运动控制系统；
+    \mycircle{2} \textbf{控制理论类}：自动控制原理、现代控制理论；
+    \mycircle{3} \textbf{嵌入式类}：微机控制原理
+    
+    \item \textbf{校级三等奖学金} \quad | \quad \textbf{英语四级}
+  \end{itemize}
+}
+
+\EN{
+  \begin{itemize} [parsep=1ex]
+    \item \textbf{Core Courses}: 
+    \textcircled{1} \textbf{Motor \& Power Supply}: Motor and Drive, Power Electronics, Motion Control Systems;
+    \textcircled{2} \textbf{Control Theory}: Automatic Control Principles, Modern Control Theory;
+    \textcircled{3} \textbf{Embedded Systems}: Microcomputer Control Principles
+    
+    \item \textbf{Academic Performance}: \textbf{3.61/5.0} \quad | \quad \textbf{University-level Third-Class Scholarship}
+  \end{itemize}
+}
+
+% 项目经历
+\CN{
+  \section{项目经历}
+}
+\EN{
+  \section{PROJECT EXPERIENCE}
+}
+
+\CN{
+  \datedsubsection{\textbf{无刷直流电机（BLDC）控制系统开发}}{2025.03 - 2025.08}
+  \begin{itemize}[parsep=0.5ex]
+    \item \textbf{技术栈}: \textbf{STM32F4}, C语言, \textbf{MATLAB/Simulink}, \textbf{Altium Designer}
+    \item 设计\textbf{有感/无感双模式}BLDC控制器，实现\textbf{方波控制与FOC矢量控制}算法，开发\textbf{MTPA}算法，使电机稳定调速精度达\textbf{±0.1\%}（额定转速3000rpm）；
+    \item 搭建\textbf{滑模观测器与扩展卡尔曼滤波}算法，解决无传感器转子位置检测问题，在3000rpm下转速误差仅\textbf{±0.1\%}；
+    \item 完成控制器PCB硬件设计（含\textbf{MOSFET驱动}、\textbf{电流采样}、\textbf{过流/过压保护}电路），完成样机焊接与调试。
+  \end{itemize}
+}
+\EN{
+  \datedsubsection{\textbf{Brushless DC Motor (BLDC) Control System Development}}{Mar. 2025 - Aug. 2025}
+  \begin{itemize}[parsep=0.5ex]
+    \item \textbf{Tech Stack}: \textbf{STM32F4}, C, \textbf{MATLAB/Simulink}, \textbf{Altium Designer}
+    \item Designed \textbf{sensored/sensorless dual-mode} BLDC controller, implemented \textbf{square-wave control and FOC vector control} algorithms, developed \textbf{MTPA} algorithm, achieving motor speed regulation accuracy of \textbf{±0.1\%} (rated speed 3000rpm);
+    \item Built \textbf{Sliding Mode Observer and Extended Kalman Filter} algorithms to solve sensorless rotor position detection error, with position detection error of only \textbf{±0.1\%} at 3000rpm;
+    \item Completed controller PCB hardware design (including \textbf{MOSFET drive}, \textbf{current sampling}, \textbf{overcurrent/overvoltage protection} circuits), finished prototype welding and debugging with \textbf{95\% first-time debugging success rate}.
+  \end{itemize}
+}
+
+\CN{
+  \datedsubsection{\textbf{500W LLC谐振变换器设计}}{2025.01 - 2025.03}
+  \begin{itemize}[parsep=0.5ex]
+    \item \textbf{技术栈}:\textbf{SY5055AHXP}（原边LLC控制器）、 \textbf{MPS MP6924}（副边同步整流）、 \textbf{LTspice}, 电力电子技术
+    \item 基于MPS MP6924设计\textbf{500W LLC谐振变换器}，采用\textbf{软开关技术}（开关频率500kHz），完成变压器与谐振网络参数仿真优化；
+    \item 完成变换器PCB布局与样机制作，整机转换效率达\textbf{94\%}，实现样机连续稳定工作\textbf{720小时无故障}；
+    \item 掌握LLC谐振变换器拓扑设计、参数调试及效率优化方法，解决\textbf{谐振网络阻抗匹配}问题。
+  \end{itemize}
+}
+\EN{
+  \datedsubsection{\textbf{500W LLC Resonant Converter Design}}{Jan. 2025 - Mar. 2025}
+  \begin{itemize}[parsep=0.5ex]
+    \item \textbf{Tech Stack}: \textbf{MPS MP6924} Power IC, \textbf{LTspice}, Power Electronics
+    \item Designed \textbf{500W LLC resonant converter} based on MPS MP6924, adopted \textbf{soft-switching technology} (switching frequency 500kHz), completed simulation and optimization of transformer and resonant network parameters;
+    \item Finished converter PCB layout and prototype production, achieving \textbf{94\% overall conversion efficiency} and \textbf{720-hour fault-free continuous operation} of the prototype;
+    \item Mastered LLC resonant converter topology design, parameter debugging and efficiency optimization methods, solved \textbf{resonant network impedance matching} problem.
+  \end{itemize}
+}
+
+% 竞赛经历
+\CN{
+  \section{竞赛经历}
+}
+\EN{
+  \section{COMPETITION EXPERIENCE}
+}
+
+\CN{
+  \datedsubsection{\textbf{高教社杯全国大学生数学建模竞赛}}{2025.11}
+  \begin{itemize}[parsep=0.5ex]
+    \item \textbf{团队核心成员}（3人组），获\textbf{省级一等奖}
+    \item 负责无人机烟雾遮蔽问题的建模，使用\textbf{MATLAB}完成数值仿真与算法迭代，\textbf{核心模型被评委认可}。
+  \end{itemize}
+}
+
+\CN{
+  \datedsubsection{\textbf{睿抗机器人设计大赛}}{2025.08}
+  \begin{itemize}[parsep=0.5ex]
+    \item \textbf{团队核心成员}（3人组），获\textbf{省级二等奖}
+    \item 负责海康视觉软件视觉识别编写，Lua语言机械臂运动程序编写，TCP通信调试，上位机程序编写。
+  \end{itemize}
+}
+
+\EN{
+  \datedsubsection{\textbf{National Undergraduate Mathematical Contest in Modeling (Higher Education Press Cup)}}{Nov. 2025}
+  \begin{itemize}[parsep=0.5ex]
+    \item \textbf{Core Team Member} (3-person group), won \textbf{Provincial First Prize}
+    \item Responsible for modeling UAV smoke shielding problems, completed numerical simulation and algorithm iteration with \textbf{MATLAB}, and the \textbf{core model was recognized by judges}.
+  \end{itemize}
+}
+
+\EN{
+  \datedsubsection{	extbf{RoboMaster Robotics Competition}}{Aug. 2025}
+  \begin{itemize}[parsep=0.5ex]
+    \item 	extbf{Core Team Member} (3-person group), won 	extbf{Provincial Second Prize}
+    \item Responsible for Hikvision visual recognition programming, Lua language robotic arm motion programming, and TCP communication debugging.
+  \end{itemize}
+}
+
+% 实习经历
+\CN{
+  \section{实习经历}
+}
+\EN{
+  \section{INTERNSHIP EXPERIENCE}
+}
+
+\CN{
+  \datedsubsection{\textbf{校内实习}，\textit{\textbf{}}}{}
+  \begin{itemize}[parsep=0.5ex]
+    \item 参与电子技术实践，完成洞洞板电路焊接与基础电路调试
+    \item 参与工程训练与金工实习，掌握常见机械加工工艺与设备基础操作
+    \item 完成控制电路CAD设计实践，独立进行原理图绘制与PCB设计
+  \end{itemize}
+}
+\EN{
+  \datedsubsection{\textbf{Campus Internship}, \textit{\textbf{Assistant Engineer}}}{Aug. 2025 - Sep. 2025}
+  \begin{itemize}[parsep=0.5ex]
+    \item Learned \textbf{electronic technology practice} \textbf{engineering application} in industrial-grade products under the guidance of senior engineers
+    \item Assisted in performance testing of motor controllers, recorded test data and compiled test reports, completing basic testing of \textbf{70 prototypes} in total
+    \item Learned \textbf{fault diagnosis} and \textbf{parameter debugging} methods for motor control products
+  \end{itemize}
+}
+
+\CN{
+  \section{专业技能}
+}
+\EN{
+  \section{TECHNICAL SKILLS}
+}
+
+\CN{
+  \begin{itemize}[parsep=0.5ex]
+    \item \textbf{精通}: STM32、LKS32、AT32、GD32系列MCU开发、FOC矢量控制、Simulink仿真、PID算法
+    \item \textbf{熟练}: C/C++（嵌入式开发）、Altium Designer、电力电子电源拓扑设计（LLC/谐振变换器）、电流/电压采样与保护电路设计
+    \item \textbf{掌握}: Git 版本控制、TMS320 DSP 基础、自适应控制理论 、linux基础、ROS2
+    \item \textbf{了解}: Rust语言、PyTorch/OpenCV基础
+  \end{itemize}
+}
+\EN{
+  \begin{itemize}[parsep=0.5ex]
+    \item \textbf{Proficient}: STM32 Series MCU Development, FOC Vector Control for BLDC/PMSM, MATLAB/Simulink Simulation, PID Algorithm
+    \item \textbf{Skilled}: C/C++ (Embedded Development), Altium Designer (Analog/Digital Circuit Design), Power Electronics Topology Design (LLC/Resonant Converter), Current/Voltage Sampling and Protection Circuit Design
+    \item \textbf{Mastered}: Python (Algorithm Development), Linux Basics, Git Version Control, TMS320 DSP Basics, Adaptive Control Theory
+    \item \textbf{Familiar}: Rust Language, PyTorch/OpenCV Basics, MPS Series Power IC Application
+  \end{itemize}
+}
+
+\end{document}
